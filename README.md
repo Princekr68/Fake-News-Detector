@@ -30,6 +30,7 @@ An AI-powered Fake News Detection System using Machine Learning, Deep Learning, 
 *An intelligent hybrid system designed to combat misinformation through dataset-based classification and evidence-driven live news verification.*
 
 </div>
+
 ## 1. Project Overview
 
 The Fake News Detector is an AI-powered news analysis and verification system developed using Machine Learning, Deep Learning, Natural Language Processing (NLP), and web-based evidence retrieval.
@@ -42,9 +43,6 @@ Unlike conventional fake news classifiers that depend only on previously trained
 - **Live Search Mode:** Retrieves relevant online information and compares the submitted claim with available evidence.
 
 The system provides a classification result, an explanation, and supporting source information when available.
-
-> [!IMPORTANT]
-> Dataset-based classification evaluates learned textual patterns. Live Search Mode is intended for factual verification using external evidence. Neither mode guarantees absolute factual accuracy.
 
 ---
 
