@@ -1,22 +1,3 @@
-#!/usr/bin/env python3
-"""
-whatsapp_bot.py — Modular Automated WhatsApp Fact-Checking Bot Service.
-
-Directly aligned with `live_check.py`, `run_cli.py`, and `credibility.py`:
-- Universal Input Handling (after `@verify`, `/verify`, or direct DM):
-    1. Plain text statements / claims
-    2. Long viral forwarded messages (boilerplate stripping + central claim extraction)
-    3. Short rumors / news headlines
-    4. Web URLs / Social media links (natively routed via `live_check.extract_from_url()`)
-- Includes automated Counter-Truth statement for FAKE verdicts, Domain Trust
-  badges, and automatic `logs/audit.jsonl` logging (`channel="whatsapp"`).
-- Dual Webhook Mode for Student Demos (Twilio Sandbox for WhatsApp + ngrok):
-    * Async Callback Mode (recommended): Set TWILIO_ACCOUNT_SID & TWILIO_AUTH_TOKEN
-      to avoid Twilio's 15s HTTP timeout during live web scraping + NLI.
-    * Synchronous TwiML Fallback: Works out-of-the-box with zero Twilio credentials.
-    * JSON Endpoint (`POST /api/verify`): Ready for local testing or Node/Baileys.
-"""
-
 from __future__ import annotations
 
 import os
