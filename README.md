@@ -30,37 +30,6 @@ An AI-powered Fake News Detection System using Machine Learning, Deep Learning, 
 *An intelligent hybrid system designed to combat misinformation through dataset-based classification and evidence-driven live news verification.*
 
 </div>
-
-## 📑 Table of Contents
-
-1. [Project Overview](#1-project-overview)
-2. [Problem Statement](#2-problem-statement)
-3. [Project Objectives](#3-project-objectives)
-4. [Key Features](#4-key-features)
-5. [System Architecture](#5-system-architecture)
-6. [Operating Modes](#6-operating-modes)
-7. [Technology Stack](#7-technology-stack)
-8. [Datasets](#8-datasets)
-9. [Algorithms and Techniques](#9-algorithms-and-techniques)
-10. [Model Training Pipeline](#10-model-training-pipeline)
-11. [Live Verification Pipeline](#11-live-verification-pipeline)
-12. [Source Credibility Analysis](#12-source-credibility-analysis)
-13. [Decision Making](#13-decision-making)
-14. [Frontend and Backend](#14-frontend-and-backend)
-15. [Project Structure](#15-project-structure)
-16. [Installation and Setup](#16-installation-and-setup)
-17. [API Documentation](#17-api-documentation)
-18. [Testing Examples](#18-testing-examples)
-19. [Model Evaluation](#19-model-evaluation)
-20. [Performance Optimization](#20-performance-optimization)
-21. [Security and Privacy](#21-security-and-privacy)
-22. [Applications](#22-applications)
-23. [Limitations](#23-limitations)
-24. [Future Enhancements](#24-future-enhancements)
-25. [Developer](#25-developer)
-
----
-
 ## 1. Project Overview
 
 The Fake News Detector is an AI-powered news analysis and verification system developed using Machine Learning, Deep Learning, Natural Language Processing (NLP), and web-based evidence retrieval.
@@ -399,7 +368,7 @@ XNLI is associated with the offline claim-evidence inference component.
 
 
 
-### 9.5 Transformer Architecture
+### 9 Transformer Architecture
 
 Transformers are deep learning architectures designed to understand relationships between tokens using attention mechanisms.
 
@@ -407,7 +376,7 @@ They provide contextual representations of text and are widely used in Natural L
 
 The verification system uses transformer-based inference rather than relying only on keyword matching.
 
-### 9.6 mDeBERTa-v3
+### 9.1 mDeBERTa-v3
 
 mDeBERTa-v3 is a multilingual transformer model architecture.
 
@@ -419,7 +388,7 @@ Associated pretrained model:
 
 The model helps identify whether evidence supports or contradicts a submitted claim.
 
-### 9.7 Natural Language Inference
+### 9.2 Natural Language Inference
 
 Natural Language Inference determines the logical relationship between two pieces of text.
 
@@ -455,7 +424,7 @@ flowchart TD
 | Contradiction | Evidence conflicts with the claim |
 | Neutral | Evidence is insufficient to establish the claim |
 
-### 9.8 Hybrid Verification
+### 9.3 Hybrid Verification
 
 The hybrid approach combines classical machine learning with deep learning and information retrieval.
 
@@ -961,47 +930,7 @@ http://127.0.0.1:5000
 | `sources` | Retrieved evidence source details |
 
 Dataset Mode returns a different response structure depending on whether style classification or offline NLI is selected.
-## 20. Performance Optimization
-
-The application incorporates optimization mechanisms to improve local execution.
-
-| Technique | Purpose |
-|---|---|
-| Shared Verification Engine | Avoids repeatedly initializing the engine |
-| Fast Mode | Supports an optimized verification workflow |
-| Query Caching | Reduces repeated verification work |
-| Thread Synchronization | Coordinates access to the shared engine |
-| Selective Evidence Analysis | Limits unnecessary processing |
-| Local Model Reuse | Reduces repeated model initialization |
-| Limited Source Display | Presents a concise set of evidence sources |
-
-The Flask application initializes a shared verification engine with fast mode enabled.
-
-Performance depends on available RAM, CPU, model size, network speed, and search response time.
-
----
-
-## 21. Security and Privacy
-
-The project uses local configuration and excludes sensitive or unnecessary files from version control.
-
-### Local Service Ports
-
-| Service | Address |
-|---|---|
-| Flask Application | 127.0.0.1:5000 |
-| SearXNG | 127.0.0.1:8888 |
-
-The current application is intended for local development and academic demonstration.
-
-Public deployment would require additional authentication, access control, input validation, rate limiting, and security review.
-
-> [!WARNING]
-> Live Search Mode communicates with external information sources. Users should avoid submitting confidential or personally sensitive information.
-
----
-
-## 22. Applications
+## 18. Applications
 
 The system can support several educational and research applications.
 
@@ -1018,7 +947,7 @@ The system can support several educational and research applications.
 The system is intended to assist human judgment rather than replace professional fact-checking.
 
 ---
-## 24. Future Enhancements
+## 19. Future Enhancements
 
 Potential future improvements include:
 
@@ -1042,7 +971,7 @@ These enhancements represent future development possibilities and are not claime
 
 ---
 
-## 25. Developer
+## 20. Developer
 
 <div align="center">
 
