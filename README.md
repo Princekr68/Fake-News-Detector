@@ -395,70 +395,9 @@ XNLI is associated with the offline claim-evidence inference component.
 | LIAR | Statement classification | Supervised learning |
 | XNLI | Natural language inference | Supervised semantic learning |
 
----
 
-## 9. Algorithms and Techniques
 
-### 9.1 TF-IDF
 
-TF-IDF stands for Term Frequency–Inverse Document Frequency.
-
-It converts text into numerical representations based on the importance of words within a document and across a collection of documents.
-
-The general formula is:
-
-```math
-TFIDF(t,d)=TF(t,d)\times IDF(t)
-```
-
-Where:
-
-- TF represents term frequency.
-- IDF represents inverse document frequency.
-- t represents a term.
-- d represents a document.
-
-TF-IDF helps machine learning models identify informative textual patterns.
-
-### 9.2 Support Vector Machine
-
-Support Vector Machine (SVM) is a supervised machine learning algorithm used for classification.
-
-It attempts to identify a decision boundary that separates different classes.
-
-In this project, trained SVM models analyze TF-IDF features associated with ISOT and LIAR.
-
-```mermaid
-flowchart LR
-    A["Input Text"] --> B["TF-IDF Vector"]
-    B --> C["SVM Classifier"]
-    C --> D["Decision Margin"]
-    D --> E["Classification"]
-
-    classDef blue fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A
-    classDef green fill:#DCFCE7,stroke:#16A34A,color:#14532D
-    class A,B,C,D blue
-    class E green
-```
-
-### 9.3 Semantic Embeddings
-
-Semantic embeddings represent textual information as numerical vectors that capture contextual meaning.
-
-Unlike traditional keyword matching, embeddings can identify relationships between sentences that use different words but express similar ideas.
-
-They support relevant evidence selection.
-
-### 9.4 Cosine Similarity
-
-Cosine similarity measures the similarity between two vectors.
-
-```math
-\text{Cosine Similarity}(A,B)=
-\frac{A\cdot B}{\|A\|\|B\|}
-```
-
-It is commonly used to compare semantic representations of claims and evidence.
 
 ### 9.5 Transformer Architecture
 
@@ -606,40 +545,6 @@ flowchart TD
     class N red
     class O yellow
 ```
-
-### Role of SearXNG
-
-SearXNG is an open-source metasearch engine.
-
-It acts as the information retrieval component of the verification system.
-
-Its responsibilities include:
-
-- Retrieving relevant online search results.
-- Providing article links and available search snippets.
-- Supporting JSON-based search communication.
-- Connecting the application to external information sources.
-
-SearXNG runs locally through Docker.
-
-The configured local endpoint is:
-
-```text
-http://127.0.0.1:8888
-```
-
-The core search architecture does not require a commercial search API key.
-
-### Evidence Analysis
-
-Retrieved evidence is evaluated according to its relevance to the original claim.
-
-The system then applies Natural Language Inference to determine whether the available evidence supports or contradicts the claim.
-
-Search results alone are not treated as proof of factual accuracy.
-
----
-
 ## 12. Source Credibility Analysis
 
 The project includes a dedicated credibility module for evaluating source information.
@@ -895,13 +800,6 @@ Inside the directory, create:
 ```text
 searxng.yml
 ```
-
-Generate a private secret key:
-
-```bash
-python -c "import secrets; print(secrets.token_hex(32))"
-```
-
 Add the following configuration:
 
 ```yaml
@@ -1063,99 +961,6 @@ http://127.0.0.1:5000
 | `sources` | Retrieved evidence source details |
 
 Dataset Mode returns a different response structure depending on whether style classification or offline NLI is selected.
-
----
-
-## 18. Testing Examples
-
-The following claims can be used to evaluate the application.
-
-These are suggested test cases, not recorded benchmark results.
-
-| Test Claim | Expected Factual Classification |
-|---|---|
-| Chandrayaan-3 landed on the Moon. | REAL |
-| Chandrayaan-3 never landed on the Moon. | FAKE |
-| India won the 2024 Men's T20 World Cup. | REAL |
-| South Africa won the 2024 Men's T20 World Cup. | FAKE |
-| C. V. Raman won the 1930 Nobel Prize in Physics. | REAL |
-| Albert Einstein won the 1930 Nobel Prize in Physics. | FAKE |
-| A major event will happen tomorrow without any identifiable evidence. | UNVERIFIED |
-
-Actual results depend on model behavior, evidence availability, and search quality.
-
-### Recommended Testing Categories
-
-- Historical factual claims.
-- Recently published news.
-- Contradictory statements.
-- Ambiguous claims.
-- Claims with insufficient evidence.
-- Public article URLs.
-- Offline claim-evidence pairs.
-
----
-
-## 19. Model Evaluation
-
-The following metrics are appropriate for evaluating classification models.
-
-### Accuracy
-
-Measures the proportion of correctly classified predictions.
-
-```math
-Accuracy=\frac{TP+TN}{TP+TN+FP+FN}
-```
-
-### Precision
-
-Measures the proportion of predicted positive results that are correct.
-
-```math
-Precision=\frac{TP}{TP+FP}
-```
-
-### Recall
-
-Measures the proportion of actual positive cases identified correctly.
-
-```math
-Recall=\frac{TP}{TP+FN}
-```
-
-### F1 Score
-
-Represents the harmonic mean of precision and recall.
-
-```math
-F1=2\times\frac{Precision\times Recall}{Precision+Recall}
-```
-
-### Confusion Matrix
-
-| Actual / Predicted | Fake | Real |
-|---|---|---|
-| Fake | True Positive | False Negative |
-| Real | False Positive | True Negative |
-
-In this example, Fake is treated as the positive class.
-
-### Live Verification Evaluation
-
-Live verification should additionally be evaluated using:
-
-- Evidence retrieval quality.
-- Claim-evidence relevance.
-- Source credibility.
-- Verdict correctness.
-- Appropriate use of uncertain classifications.
-- Processing latency.
-
-No numerical accuracy or benchmark claims are provided without verified experimental results.
-
----
-
 ## 20. Performance Optimization
 
 The application incorporates optimization mechanisms to improve local execution.
@@ -1179,30 +984,6 @@ Performance depends on available RAM, CPU, model size, network speed, and search
 ## 21. Security and Privacy
 
 The project uses local configuration and excludes sensitive or unnecessary files from version control.
-
-### Security Practices
-
-- Keep secret keys outside public repositories.
-- Store private configuration locally.
-- Exclude environment files from Git.
-- Avoid committing authentication tokens.
-- Restrict the local search service to localhost.
-- Avoid uploading private verification logs.
-- Review dependencies before public deployment.
-
-### Ignored Files
-
-```gitignore
-__pycache__/
-*.pyc
-.env
-.venv/
-venv/
-logs/
-.ipynb_checkpoints/
-models/
-config/searxng.yml
-```
 
 ### Local Service Ports
 
@@ -1237,25 +1018,6 @@ The system can support several educational and research applications.
 The system is intended to assist human judgment rather than replace professional fact-checking.
 
 ---
-
-## 23. Limitations
-
-- Dataset models may learn writing patterns rather than factual truth.
-- Historical datasets may not represent newly emerging misinformation.
-- Live verification depends on internet connectivity.
-- Search engines may return incomplete or irrelevant information.
-- Some websites restrict automated content access.
-- Social media posts behind login walls may not be accessible.
-- Transformer models may misunderstand complex claims.
-- Conflicting evidence can produce uncertain results.
-- Model confidence does not guarantee factual accuracy.
-- Initial model downloads may require considerable storage.
-- Large models may require significant system memory.
-- Trained model artifacts require separate local setup.
-- The current repository is not a complete production deployment.
-
----
-
 ## 24. Future Enhancements
 
 Potential future improvements include:
@@ -1328,7 +1090,5 @@ Users are encouraged to independently verify important information using authori
 ![AI](https://img.shields.io/badge/Artificial_Intelligence-2563EB?style=for-the-badge)
 ![Research](https://img.shields.io/badge/Research_Project-7C3AED?style=for-the-badge)
 ![Fact Checking](https://img.shields.io/badge/Evidence_Based_Verification-16A34A?style=for-the-badge)
-
-**If you find this project useful, consider giving the repository a ⭐.**
 
 </div>
