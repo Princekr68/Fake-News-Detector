@@ -1,7 +1,0 @@
-use_default_settings: true
-server:
-  secret_key: "local-college-project-change-before-sharing"
-  limiter: false
-  public_instance: false
-search:
-  formats: [html, json]
